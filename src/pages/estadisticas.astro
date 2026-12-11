@@ -1,0 +1,12 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import StatsDashboard from '@/components/StatsDashboard';
+---
+
+<Layout
+  title="Estadísticas y Promedios — Mi Pensum"
+  description="Visualiza tu promedio acumulado, evolución por semestre, proyección y materias en riesgo."
+  currentPath="/estadisticas"
+>
+  <StatsDashboard client:load />
+</Layout>

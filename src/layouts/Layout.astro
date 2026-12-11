@@ -1,0 +1,74 @@
+---
+import '@/styles/global.css';
+import Header from '@/components/Header';
+import ToastContainer from '@/components/ToastContainer';
+
+interface Props {
+  title?: string;
+  description?: string;
+  currentPath?: '/' | '/calculadora' | '/estadisticas';
+}
+
+const {
+  title = 'Mi Pensum — Ingeniería de Sistemas',
+  description = 'Pensum interactivo de Ingeniería de Sistemas (RC 2018-2). Registra notas por corte, calcula cuánto necesitas y visualiza tu avance.',
+  currentPath = '/',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      (function () {
+        try {
+          const raw = localStorage.getItem('mi-pensum:v1:ajustes');
+          let tema = 'dark';
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && (parsed.tema === 'dark' || parsed.tema === 'light' || parsed.tema === 'system')) {
+              tema = parsed.tema;
+            }
+          }
+          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          const isDark = tema === 'dark' || (tema === 'system' && prefersDark);
+          document.documentElement.classList.toggle('dark', isDark);
+        } catch {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+  </head>
+  <body class="min-h-screen flex flex-col selection:bg-indigo-500/30 selection:text-indigo-200">
+    <!-- Fondo ambiental sutil en modo oscuro -->
+    <div
+      aria-hidden="true"
+      class="pointer-events-none fixed inset-0 -z-10 overflow-hidden hidden dark:block"
+    >
+      <div
+        class="absolute -top-40 left-1/4 h-96 w-96 rounded-full bg-indigo-600/10 blur-3xl"
+      ></div>
+      <div
+        class="absolute top-1/3 -right-32 h-96 w-96 rounded-full bg-cyan-500/8 blur-3xl"
+      ></div>
+    </div>
+
+    <Header client:load currentPath={currentPath} />
+
+    <main class="flex-1 w-full">
+      <slot />
+    </main>
+
+    <ToastContainer client:load />
+  </body>
+</html>

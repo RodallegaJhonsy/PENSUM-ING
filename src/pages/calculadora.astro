@@ -1,0 +1,12 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import StandaloneCalculator from '@/components/StandaloneCalculator';
+---
+
+<Layout
+  title="Calculadora de Notas — Mi Pensum"
+  description="Calcula cuánto necesitas en cada corte y simula tus notas finales en tiempo real."
+  currentPath="/calculadora"
+>
+  <StandaloneCalculator client:load />
+</Layout>
